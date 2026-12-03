@@ -1,6 +1,6 @@
 use std::path::{Path, PathBuf};
 use zed::settings::LspSettings;
-use zed_extension_api::serde_json::Map;
+use zed_extension_api::serde_json::{Map, json};
 use zed_extension_api::{
   self as zed, LanguageServerId, Result, Worktree,
   serde_json::{self, Value},
@@ -208,13 +208,16 @@ impl zed::Extension for BiomeExtension {
       .config_path(worktree, &settings)
       .map(|p| Path::new(&worktree.root_path()).join(p));
 
-    Ok(Some(serde_json::json!({
-      "biome": {
-        "requireConfiguration": self.require_config_file(&settings),
-        "configurationPath": config_path,
-        "inlineConfig": self.inline_config(&settings),
-      },
-    })))
+    let mut biome = settings.clone();
+    if let Some(object) = biome.as_object_mut() {
+      object.insert(
+        "requireConfiguration".into(),
+        json!(self.require_config_file(&settings)),
+      );
+      object.insert("configurationPath".into(), json!(config_path));
+      object.insert("inlineConfig".into(), json!(self.inline_config(&settings)));
+    }
+    Ok(Some(json!({ "biome": biome })))
   }
 }
 
