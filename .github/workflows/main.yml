@@ -18,7 +18,7 @@ jobs:
       - name: Checkout PR branch
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install toolchain
-        uses: moonrepo/setup-rust@abb2d32350334249b178c401e5ec5836e0cd88d3 # v1.3.0
+        uses: moonrepo/setup-rust@b64bf16f30cb14b28815805a8e5006745f32b2cf # v1.3.1
         with:
           components: rustfmt
           bins: taplo-cli
@@ -35,7 +35,7 @@ jobs:
       - name: Checkout PR Branch
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install toolchain
-        uses: moonrepo/setup-rust@abb2d32350334249b178c401e5ec5836e0cd88d3 # v1.3.0
+        uses: moonrepo/setup-rust@b64bf16f30cb14b28815805a8e5006745f32b2cf # v1.3.1
         with:
           components: clippy
           cache-base: main
